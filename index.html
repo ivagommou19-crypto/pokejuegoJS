@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokémon Clásico - Batalla</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/estilos.css">
+  <script src="main.js" defer></script>
+</head>
+
+<body>
+  <main class="consola-juego">
+    <!-- Pantalla 1: Selección de equipos -->
+    <section class="pantalla-seleccion">
+      <header class="cabecera-seleccion">
+        <div class="titulo-marca">
+          <span class="pokeball-icono" aria-hidden="true"></span>
+          <h1>BATALLA POKÉMON</h1>
+          <span class="pokeball-icono" aria-hidden="true"></span>
+        </div>
+        <p class="subtitulo-seleccion">Elige 3 Pokémon por jugador para comenzar el combate</p>
+        <p id="turno-seleccion" class="turno-seleccion turno-p1">Turno de selección: Jugador 1 (0/3)</p>
+      </header>
+
+      <div id="seleccion"></div>
+    </section>
+
+    <!-- Pantalla 2: Combate clásico -->
+    <section id="combate">
+      <div class="escenario-combate">
+        <div class="campo-batalla">
+          <!-- Jugador 1 (Izquierda) -->
+          <div class="combatiente combatiente-p1">
+            <div class="hud-pokemon hud-p1">
+              <div class="hud-cabecera">
+                <span class="etiqueta-jugador">JUGADOR 1</span>
+                <h2 id="nombre-p1">-</h2>
+              </div>
+              <div class="hp-fila">
+                <span class="hp-badge">HP</span>
+                <div class="barra-fondo">
+                  <div id="barra-p1" class="barra-relleno"></div>
+                </div>
+              </div>
+              <p id="vida-p1" class="texto-vida">HP: 0/0</p>
+            </div>
+
+            <div class="zona-sprite">
+              <div class="plataforma"></div>
+              <img id="sprite-p1" src="" alt="Pokémon Jugador 1">
+            </div>
+          </div>
+
+          <!-- Jugador 2 (Derecha) -->
+          <div class="combatiente combatiente-p2">
+            <div class="hud-pokemon hud-p2">
+              <div class="hud-cabecera">
+                <span class="etiqueta-jugador">JUGADOR 2</span>
+                <h2 id="nombre-p2">-</h2>
+              </div>
+              <div class="hp-fila">
+                <span class="hp-badge">HP</span>
+                <div class="barra-fondo">
+                  <div id="barra-p2" class="barra-relleno"></div>
+                </div>
+              </div>
+              <p id="vida-p2" class="texto-vida">HP: 0/0</p>
+            </div>
+
+            <div class="zona-sprite">
+              <div class="plataforma"></div>
+              <img id="sprite-p2" src="" alt="Pokémon Jugador 2">
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel inferior estilo GBA -->
+        <div class="panel-inferior">
+          <div class="caja-combate-principal">
+            <div class="caja-dialogo">
+              <p id="mensaje-turno">¡Comienza el combate!</p>
+            </div>
+
+            <div class="caja-acciones">
+              <button type="button" id="btn-atacar-p1" class="btn-atacar btn-p1">ATACAR J1</button>
+              <button type="button" id="btn-atacar-p2" class="btn-atacar btn-p2">ATACAR J2</button>
+            </div>
+          </div>
+
+          <div class="panel-reservas">
+            <div class="bloque-reserva bloque-p1">
+              <h3>EQUIPO J1</h3>
+              <div id="reserva-p1" class="lista-reserva"></div>
+            </div>
+
+            <div class="bloque-reserva bloque-p2">
+              <h3>EQUIPO J2</h3>
+              <div id="reserva-p2" class="lista-reserva"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pantalla 3: Fin de partida -->
+    <section id="pantalla-final">
+      <div class="panel-final">
+        <div class="pokeball-icono pokeball-grande" aria-hidden="true"></div>
+        <h2>¡FIN DEL COMBATE!</h2>
+        <p id="texto-ganador"></p>
+        <button type="button" id="btn-reiniciar" class="btn-reiniciar">JUGAR DE NUEVO</button>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>
